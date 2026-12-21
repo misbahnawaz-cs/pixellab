@@ -1,0 +1,53 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0f172a; color: #e2e8f0;
+  min-height: 100vh; padding: 24px 16px;
+}
+header { text-align: center; margin-bottom: 28px; }
+header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+header p { color: #94a3b8; max-width: 600px; margin: 0 auto; }
+main { display: grid; gap: 20px; max-width: 900px; margin: 0 auto; }
+
+.card { background: #1e293b; border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
+.card h2 { font-size: 1.2rem; color: #f8fafc; }
+.card h3 { font-size: .95rem; color: #fbbf24; margin-top: 6px; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+
+button, label.button {
+  padding: 11px 18px; border: none; border-radius: 8px; cursor: pointer;
+  background: #fbbf24; color: #0f172a; font-weight: 600; font-size: .95rem;
+  font-family: inherit; text-align: center;
+}
+button:hover, label.button:hover { filter: brightness(1.1); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.secondary { background: #34d399; }
+button.ghost { background: transparent; color: #fbbf24; border: 1px solid #fbbf24; }
+.grid button { background: #334155; color: #f8fafc; }
+.grid button:hover { background: #475569; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+figure { display: grid; gap: 6px; }
+figcaption { text-align: center; color: #94a3b8; font-size: .9rem; }
+canvas {
+  width: 100%; height: auto; border-radius: 8px;
+  background: #0f172a; border: 1px solid #334155;
+}
+
+.slider { display: grid; gap: 4px; }
+.slider label { font-size: .9rem; }
+.slider span { color: #fbbf24; font-weight: 600; }
+input[type=range] { width: 100%; accent-color: #fbbf24; }
+
+.muted { color: #94a3b8; font-size: .9rem; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: #94a3b8; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+footer { text-align: center; color: #64748b; margin-top: 28px; font-size: .85rem; }
+
+@media (max-width: 600px) {
+  .compare { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelLab – Image Processing in the Browser</title>
+  <meta name="description" content="PixelLab applies image processing filters such as grayscale, blur, sharpen, Sobel edge detection and Otsu thresholding, using JavaScript and the HTML Canvas.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🖼️ PixelLab</h1>
+    <p>Apply image processing filters pixel by pixel, from grayscale to Sobel edge detection, all inside your browser.</p>
+  </header>
+
+  <main>
+    <!-- 1. Load an image -->
+    <section class="card">
+      <h2>1. Choose an image</h2>
+      <div class="row wrap">
+        <label class="button" for="fileInput">Upload image</label>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <button id="sampleBtn" class="ghost">Use sample image</button>
+        <button id="downloadBtn" class="secondary" disabled>Download result</button>
+      </div>
+      <p class="muted" id="imageInfo">No image loaded yet. Your image never leaves your device.</p>
+    </section>
+
+    <!-- 2. Original vs result -->
+    <section class="card">
+      <h2>2. Original and result</h2>
+      <div class="compare">
+        <figure>
+          <canvas id="originalCanvas" width="400" height="260"></canvas>
+          <figcaption>Original</figcaption>
+        </figure>
+        <figure>
+          <canvas id="resultCanvas" width="400" height="260"></canvas>
+          <figcaption>Result</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Filters -->
+    <section class="card">
+      <h2>3. Apply filters</h2>
+      <p class="muted">Each filter is added on top of the previous one, so you can combine them.</p>
+
+      <h3>Colour</h3>
+      <div class="grid">
+        <button data-filter="grayscale">Grayscale</button>
+        <button data-filter="invert">Invert</button>
+        <button data-filter="sepia">Sepia</button>
+        <button data-filter="otsu">Auto threshold (Otsu)</button>
+      </div>
+
+      <h3>Convolution (3×3 kernels)</h3>
+      <div class="grid">
+        <button data-filter="blur">Gaussian blur</button>
+        <button data-filter="sharpen">Sharpen</button>
+        <button data-filter="sobel">Edge detection (Sobel)</button>
+        <button data-filter="emboss">Emboss</button>
+      </div>
+
+      <h3>Adjustments</h3>
+      <div class="slider">
+        <label for="brightness">Brightness <span id="brightnessVal">0</span></label>
+        <input type="range" id="brightness" min="-100" max="100" value="0">
+      </div>
+      <div class="slider">
+        <label for="contrast">Contrast <span id="contrastVal">0</span></label>
+        <input type="range" id="contrast" min="-100" max="100" value="0">
+      </div>
+
+      <div class="row">
+        <button id="undoBtn" class="ghost">Undo last filter</button>
+        <button id="resetBtn" class="ghost">Reset all</button>
+      </div>
+      <p class="muted"><strong>Steps:</strong> <span id="steps">none</span></p>
+      <p class="muted" id="timing"></p>
+    </section>
+
+    <!-- 4. Histogram -->
+    <section class="card">
+      <h2>4. Histogram of the result</h2>
+      <p class="muted">How many pixels have each brightness value, from 0 (black) to 255 (white).</p>
+      <canvas id="histCanvas" width="640" height="180"></canvas>
+      <div class="legend">
+        <span><i style="background:#f87171"></i>Red</span>
+        <span><i style="background:#4ade80"></i>Green</span>
+        <span><i style="background:#60a5fa"></i>Blue</span>
+        <span><i style="background:#e2e8f0"></i>Brightness</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built by Misbah Nawaz · HTML, CSS, JavaScript and the Canvas API</footer>
+  <script src="script.js"></script>
+</body>
+</html>
