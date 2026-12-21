@@ -4,7 +4,7 @@
 
 PixelLab is a web app built with HTML, CSS and JavaScript. It uses the HTML **Canvas API** to read an image as raw pixels and applies classic image processing algorithms to them, written from scratch with no libraries. Images are processed on your own device and are never uploaded anywhere.
 
-🔗 **Live demo:** https://misbah-nawaz-cs.github.io/pixellab
+🔗 **Live demo:** https://misbahnawaz-cs.github.io/pixellab
 
 ![PixelLab screenshot](screenshot.png)
 
